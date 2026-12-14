@@ -24,4 +24,10 @@ describe("destructive buttons keep the critical text color (#1452)", () => {
   it("gives .dng the critical text color outside Admin too", () => {
     expect(rules.some((r) => r.sel === ".podium .btn.dng" && /color:\s*var\(--crit-text\)/.test(r.body))).toBe(true);
   });
+
+  it("gives .dng only the critical text color, so Admin's .dng keeps its base border and fill", () => {
+    const dng = rules.find((r) => r.sel === ".podium .btn.dng");
+    expect(dng?.body).toMatch(/color:\s*var\(--crit-text\)/);
+    expect(dng?.body).not.toMatch(/border|background/);
+  });
 });
